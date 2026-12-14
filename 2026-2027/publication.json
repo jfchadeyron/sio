@@ -307,6 +307,17 @@
    ]
   },
   {
+   "titre": "Devoir surveillé : PHP, MySQL et HTML",
+   "documents": [
+    {
+     "libelle": "Corrigé du devoir surveillé : PHP, MySQL et HTML",
+     "fichier": "evaluations/ds-php-sql-corrige.html",
+     "ouverture": "2026-12-14T00:00",
+     "clair": true
+    }
+   ]
+  },
+  {
    "titre": "Évaluation en ligne",
    "fixe": true,
    "cache": true,

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corrigé du devoir surveillé : PHP, MySQL et HTML | BTS SIO, Bloc 1</title>
+<meta name="description" content="Le corrigé du devoir surveillé sur les TP 9 à 11 : les bonnes réponses, et pour chaque question, ce qu'il fallait comprendre.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="kind-tp">
+<header class="entete">
+  <button class="menu-btn" type="button">Menu</button>
+  <a class="formation" href="../index.html">BTS SIO 1<sup>re</sup> année</a>
+  <span class="sep"></span>
+  <a class="bloc" href="../index.html">Bloc 1 : Développement web</a>
+  <nav class="raccourcis">
+    <a href="../index.html">Progression</a>
+    <a href="../installer-serveur.html" data-doc="installer-serveur.html">Installer le serveur</a>
+    <a href="../memos/memo-php-sql.html" data-doc="memos/memo-php-sql.html">Aide-mémoire PHP et SQL</a>
+  </nav>
+</header>
+<aside class="sidebar">
+  <nav>
+<div class="nav-section-title">Le module</div>
+<div class="nav-item"><a class="nav-link" href="../index.html"><span>Accueil et progression</span></a></div>
+<div class="nav-item"><a class="nav-link" href="../installer-serveur.html" data-doc="installer-serveur.html"><span>Installer le serveur local</span></a></div>
+<div class="nav-section-title">Avant les vacances</div>
+<div class="nav-item"><a class="nav-link" href="../seance-08/cours.html" data-doc="seance-08/cours.html"><span class="num">8.</span><span>Le site vitrine et le menu</span></a><a class="nav-tp" href="../seance-08/tp-vitrine.html" title="Travaux pratiques" data-doc="seance-08/tp-vitrine.html">TP</a></div>
+<div class="nav-section-title">Le site dynamique TechSolutions</div>
+<div class="nav-item"><a class="nav-link" href="../mise-en-route/tp.html" data-doc="mise-en-route/tp.html"><span>Mise en route : le serveur local</span></a></div>
+<div class="nav-item"><a class="nav-link" href="../seance-09/cours.html" data-doc="seance-09/cours.html"><span class="num">9.</span><span>Premiers pas en PHP</span></a><a class="nav-tp" href="../seance-09/tp.html" title="Travaux pratiques" data-doc="seance-09/tp.html">TP</a></div>
+<div class="nav-item"><a class="nav-link" href="../seance-10/cours.html" data-doc="seance-10/cours.html"><span class="num">10.</span><span>La base de données MySQL</span></a><a class="nav-tp" href="../seance-10/tp.html" title="Travaux pratiques" data-doc="seance-10/tp.html">TP</a></div>
+<div class="nav-item"><a class="nav-link" href="../seance-11/cours.html" data-doc="seance-11/cours.html"><span class="num">11.</span><span>PHP lit la base de données</span></a><a class="nav-tp" href="../seance-11/tp.html" title="Travaux pratiques" data-doc="seance-11/tp.html">TP</a></div>
+<div class="nav-item"><a class="nav-link" href="../seance-12/cours.html" data-doc="seance-12/cours.html"><span class="num">12.</span><span>Le formulaire de connexion</span></a><a class="nav-tp" href="../seance-12/tp.html" title="Travaux pratiques" data-doc="seance-12/tp.html">TP</a></div>
+<div class="nav-item"><a class="nav-link" href="../seance-13/cours.html" data-doc="seance-13/cours.html"><span class="num">13.</span><span>Sessions et administration</span></a><a class="nav-tp" href="../seance-13/tp.html" title="Travaux pratiques" data-doc="seance-13/tp.html">TP</a></div>
+<div class="nav-section-title">En décembre</div>
+<div class="nav-item"><a class="nav-link" href="../seance-16/cours.html" data-doc="seance-16/cours.html"><span class="num">16.</span><span>PRA et sauvegardes</span></a><a class="nav-tp" href="../seance-16/tp.html" title="Travaux pratiques" data-doc="seance-16/tp.html">TP</a></div>
+<div class="nav-section-title">Évaluations</div>
+<div class="nav-item active"><a class="nav-link" href="../evaluations/ds-php-sql-corrige.html" data-doc="evaluations/ds-php-sql-corrige.html"><span>Corrigé du DS PHP, MySQL et HTML</span></a></div>
+<div class="nav-section-title">Fiches mémo</div>
+<div class="nav-item"><a class="nav-link" href="../memos/memo-html.html" data-doc="memos/memo-html.html"><span>Mémo HTML</span></a></div>
+<div class="nav-item"><a class="nav-link" href="../memos/memo-css.html" data-doc="memos/memo-css.html"><span>Mémo CSS</span></a></div>
+<div class="nav-item"><a class="nav-link" href="../memos/memo-git.html" data-doc="memos/memo-git.html"><span>Mémo Git et GitHub</span></a></div>
+<div class="nav-item"><a class="nav-link" href="../memos/memo-php-sql.html" data-doc="memos/memo-php-sql.html"><span>Aide-mémoire PHP et SQL</span></a></div>
+  </nav>
+</aside>
+<main class="main">
+<div class="fil"><a href="../index.html">Accueil</a><span class="sep">›</span><span>Évaluations</span><span class="sep">›</span><span>Corrigé du devoir surveillé</span></div>
+<header class="hero">
+  <span class="surtitre">Évaluation</span>
+  <h1>Corrigé du devoir surveillé : PHP, MySQL et HTML</h1>
+  <p class="lead">Les bonnes réponses du devoir sur les TP 9 à 11, et pour chaque question, ce qu'il fallait comprendre. Reprends ta copie à côté : une erreur comprise maintenant, c'est une erreur que tu ne referas pas à l'oral.</p>
+  <table class="fiche-seance"><tr><th>Durée du devoir</th><td>45 minutes, sur feuille, noté sur 20</td></tr><tr><th>Contenu</th><td>TP 9 (le site en PHP), TP 10 (la base de données), TP 11 (PHP lit la base), un peu de HTML et de CSS</td></tr><tr><th>Pour réviser</th><td><a href="../memos/memo-php-sql.html" data-doc="memos/memo-php-sql.html">Aide-mémoire PHP et SQL</a>, <a href="../memos/memo-html.html" data-doc="memos/memo-html.html">Mémo HTML</a>, <a href="../memos/memo-css.html" data-doc="memos/memo-css.html">Mémo CSS</a></td></tr></table>
+</header>
+<nav class="page-toc"><div class="toc-title">Sommaire</div><ul><li><a href="#exercice-1">Exercice 1. QCM</a></li><li><a href="#exercice-2">Exercice 2. Le site passe en PHP</a></li><li><a href="#exercice-3">Exercice 3. La base de données</a></li><li><a href="#exercice-4">Exercice 4. PHP lit la base de données</a></li><li><a href="#a-retenir">À retenir</a></li></ul></nav>
+<article class="content">
+
+<h2 id="exercice-1">Exercice 1. QCM (5 points)</h2>
+<p>Une seule bonne réponse par question, 0,5 point chacune. Les réponses sont notées a, b, c, d dans l'ordre du sujet, de haut en bas.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>Réponse</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>1. Voir la page <code>services.php</code></td><td><strong>c</strong> : <code>http://localhost/techsolutions/services.php</code></td><td>Une page PHP s'ouvre toujours par le serveur. En double-cliquant, ou avec un chemin <code>C:\...</code>, Apache n'exécute pas le PHP : le navigateur affiche le code ou propose de télécharger le fichier.</td></tr>
+<tr><td>2. Le code source d'une page PHP</td><td><strong>a</strong> : le HTML fabriqué par le serveur, sans aucune ligne de PHP</td><td>Le serveur exécute le PHP et n'envoie au navigateur que le résultat. Le visiteur ne voit jamais le code PHP (TP 9, question 1).</td></tr>
+<tr><td>3. <code>$ville = "Brive"; echo "ville";</code></td><td><strong>b</strong> : <code>ville</code></td><td><code>"ville"</code> est entre guillemets et n'a pas de <code>$</code> : c'est un texte, affiché tel quel. Pour afficher Brive, il faut <code>echo $ville;</code>.</td></tr>
+<tr><td>4. Le prénom et le nom des techniciens</td><td><strong>d</strong> : <code>SELECT prenom, nom FROM utilisateurs WHERE service = 'Technique';</code></td><td>a) il manque la virgule entre les colonnes ; b) <code>FROM</code> doit venir avant <code>WHERE</code> ; c) un texte s'écrit entre apostrophes.</td></tr>
+<tr><td>5. <code>DELETE FROM utilisateurs;</code></td><td><strong>b</strong> : supprime tous les comptes, la table existe encore mais elle est vide</td><td>Sans <code>WHERE</code>, la requête touche toutes les lignes. Elle ne supprime ni la table (ce serait <code>DROP TABLE</code>), ni la base.</td></tr>
+<tr><td>6. L'<code>id</code> d'un nouveau compte</td><td><strong>c</strong> : 9</td><td>Avec <code>AUTO_INCREMENT</code>, MySQL ne réutilise jamais un numéro, même libéré. Il continue après le plus grand numéro déjà donné (8).</td></tr>
+<tr><td>7. L'outil qui gère la base</td><td><strong>b</strong> : phpMyAdmin</td><td>phpMyAdmin s'ouvre dans le navigateur (<code>http://localhost/phpmyadmin</code>) : on y crée la base et la table, et on y tape les requêtes (onglet SQL). VS Code sert à écrire les fichiers, GitHub à héberger le dépôt.</td></tr>
+<tr><td>8. La cellule d'en-tête d'un tableau</td><td><strong>d</strong> : <code>&lt;th&gt;</code></td><td><code>td</code> est une cellule ordinaire, <code>tr</code> une ligne, <code>title</code> le titre de l'onglet.</td></tr>
+<tr><td>9. La couleur du texte en CSS</td><td><strong>a</strong> : <code>color</code></td><td><code>color</code> colore l'encre, <code>background-color</code> le papier (le fond).</td></tr>
+<tr><td>10. Viser <code>&lt;p class="erreur"&gt;</code></td><td><strong>b</strong> : <code>.erreur { color: #c62828; }</code></td><td>Une classe se vise avec un point. Sans point, le navigateur cherche une balise <code>&lt;erreur&gt;</code> ; avec <code>#</code>, il cherche un identifiant.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="exercice-2">Exercice 2. Le site passe en PHP (5 points)</h2>
+
+<h3 id="q2-1">2.1 Le fichier <code>inc/menu.php</code> (1,5 point)</h3>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : inc/menu.php</span></div><pre><code>&lt;<span class="kw">nav</span>&gt;
+  &lt;<span class="kw">ul</span>&gt;
+    &lt;<span class="kw">li</span>&gt;&lt;<span class="kw">a</span> <span class="at">href</span>=<span class="st">"index.php"</span>&gt;Accueil&lt;/<span class="kw">a</span>&gt;&lt;/<span class="kw">li</span>&gt;
+    &lt;<span class="kw">li</span>&gt;&lt;<span class="kw">a</span> <span class="at">href</span>=<span class="st">"services.php"</span>&gt;Nos services&lt;/<span class="kw">a</span>&gt;&lt;/<span class="kw">li</span>&gt;
+    &lt;<span class="kw">li</span>&gt;&lt;<span class="kw">a</span> <span class="at">href</span>=<span class="st">"contact.php"</span>&gt;Contact&lt;/<span class="kw">a</span>&gt;&lt;/<span class="kw">li</span>&gt;
+  &lt;/<span class="kw">ul</span>&gt;
+&lt;/<span class="kw">nav</span>&gt;</code></pre></div>
+<ul>
+<li><code>nav</code> range le menu, <code>ul</code> fait une liste à puces (et non <code>ol</code>, qui numérote), un <code>li</code> par lien.</li>
+<li>Les liens pointent vers les fichiers <code>.php</code> : vers un <code>.html</code>, on obtient une erreur 404, comme au TP 9.</li>
+<li>Le fichier ne contient que le menu : pas de <code>&lt;!DOCTYPE&gt;</code>, ni de <code>head</code>, ni de <code>body</code>. Il est inséré dans une page qui les a déjà.</li>
+</ul>
+
+<h3 id="q2-2">2.2 Insérer le menu (1 point)</h3>
+<p><strong>a)</strong> Au début du <code>body</code> de <code>contact.php</code> :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Fichier : contact.php</span></div><pre><code><span class="pp">&lt;?php</span> <span class="kw">include</span> <span class="st">"inc/menu.php"</span>; <span class="pp">?&gt;</span></code></pre></div>
+<p><strong>b)</strong> <strong>Un seul fichier</strong> : <code>inc/menu.php</code>, où l'on ajoute une ligne <code>li</code>. Toutes les pages incluent ce fichier : elles affichent le nouveau menu sans être modifiées. C'est tout l'intérêt de <code>include</code>.</p>
+
+<h3 id="q2-3">2.3 Le bas de page (1 point)</h3>
+<p>Le navigateur affiche :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">Bas de page</span></div><pre><code>TechSolutions - Brive-la-Gaillarde</code></pre></div>
+<p>PHP remplace chaque variable par sa valeur, et le point <code>.</code> colle les morceaux : <code>$entreprise</code>, puis <code>" - "</code>, puis <code>$ville</code>. La variable <code>$telephone</code> existe, mais le <code>echo</code> ne l'utilise pas : le numéro n'apparaît pas.</p>
+
+<h3 id="q2-4">2.4 Le calcul du prix TTC (1 point)</h3>
+<p><strong>a)</strong> <strong>240</strong> : 200 × (100 + 20) / 100 = 200 × 120 / 100 = 240.</p>
+<p><strong>b)</strong> Sans parenthèses, PHP fait les multiplications et les divisions <strong>avant</strong> les additions, comme en mathématiques : 200 × 100 = 20000, puis 20 / 100 = 0,2, puis 20000 + 0,2 = 20000.2. Les parenthèses obligent PHP à calculer d'abord 100 + 20.</p>
+
+<h3 id="q2-5">2.5 Le nouveau numéro de téléphone (1 point)</h3>
+<p>On le modifie dans <strong><code>inc/infos.php</code></strong>, dans la variable <code>$telephone</code>. Il suffit de le modifier à un seul endroit, parce qu'il n'est écrit qu'une fois : le bas de page et la page Contact affichent cette variable avec <code>echo</code>. Ils montrent donc tous le nouveau numéro sans être modifiés (TP 9, partie E).</p>
+
+<h2 id="exercice-3">Exercice 3. La base de données (6 points)</h2>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Lire une requête</strong></p>
+<p><code>SELECT</code> (quelles colonnes) <code>FROM</code> (quelle table) <code>WHERE</code> (quelles lignes) <code>ORDER BY</code> (dans quel ordre). L'ordre de ces mots est imposé. Un texte s'écrit entre apostrophes (<code>'Commercial'</code>) ; un nombre, sans apostrophes (<code>id = 4</code>).</p>
+</div></div>
+
+<h3 id="q3-1">3.1 Trois requêtes SELECT (3 points)</h3>
+<p><strong>a)</strong> Le prénom et le nom de tous les salariés : pas de <code>WHERE</code>, puisqu'on les veut tous.</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">SQL</span></div><pre><code><span class="kw">SELECT</span> prenom, nom <span class="kw">FROM</span> utilisateurs;</code></pre></div>
+<p><strong>b)</strong> Le prénom et le nom des salariés du service Commercial (résultat : Camille Fontaine et Nadia Rousseau) :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">SQL</span></div><pre><code><span class="kw">SELECT</span> prenom, nom <span class="kw">FROM</span> utilisateurs <span class="kw">WHERE</span> service = <span class="st">'Commercial'</span>;</code></pre></div>
+<p><strong>c)</strong> Toutes les colonnes, triées par nom de A à Z :</p>
+<div class="code-block"><div class="code-header"><span class="code-machine">SQL</span></div><pre><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> utilisateurs <span class="kw">ORDER BY</span> nom;</code></pre></div>
+
+<h3 id="q3-2">3.2 Lucas Petit change de service (1 point)</h3>
+<div class="code-block"><div class="code-header"><span class="code-machine">SQL</span></div><pre><code><span class="kw">UPDATE</span> utilisateurs <span class="kw">SET</span> service = <span class="st">'Commercial'</span> <span class="kw">WHERE</span> id = <span class="dv">4</span>;</code></pre></div>
+<p>On désigne la ligne par son <code>id</code>, le numéro unique du compte. <code>WHERE nom = 'Petit'</code> fonctionne ici, mais deux salariés pourraient un jour porter le même nom.</p>
+
+<h3 id="q3-3">3.3 Thomas Leroy quitte l'entreprise (1 point)</h3>
+<p><strong>a)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-machine">SQL</span></div><pre><code><span class="kw">DELETE FROM</span> utilisateurs <span class="kw">WHERE</span> id = <span class="dv">6</span>;</code></pre></div>
+<p><strong>b)</strong> Sans <code>WHERE</code>, la requête supprime <strong>tous</strong> les comptes de la table, pas seulement celui de Thomas Leroy.</p>
+
+<h3 id="q3-4">3.4 Prévoir le résultat (1 point)</h3>
+<div class="code-block"><div class="code-header"><span class="code-machine">SQL</span></div><pre><code><span class="kw">SELECT</span> nom, service <span class="kw">FROM</span> utilisateurs <span class="kw">WHERE</span> id &gt; <span class="dv">5</span> <span class="kw">ORDER BY</span> nom;</code></pre></div>
+<div class="table-wrap"><table>
+<thead><tr><th>nom</th><th>service</th></tr></thead>
+<tbody>
+<tr><td>Fontaine</td><td>Commercial</td></tr>
+<tr><td>Leroy</td><td>Technique</td></tr>
+<tr><td>Rousseau</td><td>Commercial</td></tr>
+</tbody>
+</table></div>
+<p><code>id &gt; 5</code> garde les lignes 6, 7 et 8, et pas la ligne 5 (Garcia) : « plus grand que 5 » ne comprend pas 5. Puis <code>ORDER BY nom</code> range ces trois lignes par ordre alphabétique du nom.</p>
+
+<h2 id="exercice-4">Exercice 4. PHP lit la base de données (4 points)</h2>
+<div class="callout info"><div class="callout-body"><p class="callout-titre"><strong>Ce que fait la page techniciens.php</strong></p>
+<p><code>require "inc/bdd.php"</code> ouvre la connexion à la base. <code>query</code> envoie la requête à MySQL, <code>fetchAll</code> range les lignes trouvées dans <code>$techniciens</code>, numérotées à partir de 0. <code>count</code> compte ces lignes, et la boucle <code>foreach</code> fabrique une ligne de tableau <code>&lt;tr&gt;</code> pour chacune.</p>
+</div></div>
+
+<h3 id="q4-1">4.1 Le fichier <code>inc/bdd.php</code> (1 point)</h3>
+<p>Il contient la <strong>connexion à la base de données</strong> : la ligne <code>$pdo = new PDO(...)</code>, avec le nom de la base <code>techsolutions</code>, l'utilisateur <code>root</code> et le mot de passe.</p>
+<p>On l'écrit dans un fichier à part pour ne l'écrire qu'une fois : toutes les pages qui lisent la base l'incluent. Si le nom de la base ou le mot de passe change (par exemple sur un Mac avec MAMP), on ne modifie qu'un fichier. C'est la même idée que <code>inc/menu.php</code>.</p>
+
+<h3 id="q4-2">4.2 Ce que le navigateur affiche (1,5 point)</h3>
+<p>Nombre de techniciens : <strong>3</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Prénom</th><th>Nom</th></tr></thead>
+<tbody>
+<tr><td>Sofia</td><td>Garcia</td></tr>
+<tr><td>Thomas</td><td>Leroy</td></tr>
+<tr><td>Lucas</td><td>Petit</td></tr>
+</tbody>
+</table></div>
+<p>La requête garde les trois salariés du service Technique, et <code>ORDER BY nom</code> les trie par <strong>nom</strong> : Garcia, Leroy, Petit. L'erreur la plus fréquente : Lucas, Sofia, Thomas, c'est-à-dire l'ordre de la table, ou celui des prénoms.</p>
+
+<h3 id="q4-3">4.3 Les tours de la boucle (0,5 point)</h3>
+<p>La boucle fait <strong>3 tours</strong>, un par ligne renvoyée par la requête. C'est le <strong>contenu de la base</strong> qui décide : avec un quatrième technicien dans la table, la boucle ferait 4 tours sans qu'on change une ligne de code.</p>
+
+<h3 id="q4-4">4.4 Pas de mot de passe sur une page (0,5 point)</h3>
+<p>Le mot de passe est secret : il ne doit jamais être montré à quelqu'un d'autre que son propriétaire. D'ailleurs, la base ne contient même pas le mot de passe, mais son empreinte. Une page ne demande à la base que les colonnes dont elle a besoin.</p>
+
+<h3 id="q4-5">4.5 <code>$techniciens[0]["nom"]</code> (0,5 point)</h3>
+<p><strong>Garcia</strong>. La case <code>[0]</code> est la <strong>première ligne du résultat</strong> de la requête (triée par nom), et non la première ligne de la table. <code>["nom"]</code> prend la colonne nom de cette ligne.</p>
+
+<h2 id="a-retenir">À retenir</h2>
+<div class="callout check"><div class="callout-body">
+<ul>
+<li>Une page PHP s'ouvre par <code>http://localhost/...</code> ; le navigateur ne reçoit que le HTML produit par le serveur.</li>
+<li><code>include</code> et les variables permettent d'écrire une information une seule fois : on ne la modifie ensuite qu'à un endroit.</li>
+<li>Une requête se lit dans l'ordre <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>ORDER BY</code>. Un texte se met entre apostrophes.</li>
+<li><code>UPDATE</code> et <code>DELETE</code> ne s'écrivent jamais sans <code>WHERE</code>.</li>
+<li>Pour prévoir ce qu'affiche une page, on applique d'abord la requête à la table : quelles lignes, puis dans quel ordre.</li>
+</ul>
+</div></div>
+
+</article>
+<footer class="course-footer"><p>BTS SIO, Bloc 1 : Support et mise à disposition de services informatiques</p></footer>
+</main>
+<script src="../assets/app.js"></script>
+</body>
+</html>
