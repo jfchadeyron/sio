@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Aperçu | BTS SIO, Bloc 1</title>
+<style>
+html, body { height: 100%; margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1d2530; background: #fff; }
+#entree { max-width: 420px; margin: 0 auto; padding: 90px 20px; }
+h1 { font-size: 1.5rem; color: #1f3a5f; border-bottom: 2px solid #1f3a5f; padding-bottom: 8px; }
+input { width: 100%; box-sizing: border-box; padding: 9px; font: inherit; border: 1px solid #9aa5b4; margin: 6px 0 12px; }
+button { font: inherit; padding: 8px 18px; background: #1f3a5f; color: #fff; border: 0; cursor: pointer; }
+#etat { color: #a12a2a; min-height: 1.5em; }
+#lecture { display: none; height: 100%; flex-direction: column; }
+#barre { background: #fdf5e6; border-bottom: 1px solid #ecd6ae; padding: 5px 14px; font-size: 0.85rem; display: flex; gap: 16px; }
+#barre a { color: #1a4f8b; } #barre .fin { margin-left: auto; }
+iframe { flex: 1; width: 100%; border: 0; }
+</style>
+</head>
+<body>
+<form id="entree">
+  <h1>Page réservée</h1>
+  <label for="mdp">Mot de passe</label>
+  <input type="password" id="mdp" autocomplete="current-password" required autofocus>
+  <button type="submit">Ouvrir</button>
+  <p id="etat" role="status"></p>
+</form>
+<div id="lecture">
+  <div id="barre"><span>Aperçu : supports pas encore ouverts aux élèves</span><a href="#index.html">Accueil</a><a class="fin" href="#" id="fermer">Fermer</a></div>
+  <iframe id="page" title="Support"></iframe>
+</div>
+<script>
+(function () {
+  var fichiers = null, cadre = document.getElementById('page'), etat = document.getElementById('etat'), types = { png: 'image/png', zip: 'application/zip', sql: 'application/sql' };
+  function octets(b64) { var s = atob(b64), t = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) t[i] = s.charCodeAt(i); return t; }
+  function texte(chemin) { return new TextDecoder().decode(octets(fichiers[chemin])); }
+  function retenir(v) { try { if (v === null) sessionStorage.removeItem('apercu'); else sessionStorage.setItem('apercu', v); } catch (e) {} }
+  function retenu() { try { return sessionStorage.getItem('apercu'); } catch (e) { return null; } }
+
+  async function ouvrir(mdp) {
+    var brut = new Uint8Array(await (await fetch('paquet.bin', { cache: 'no-store' })).arrayBuffer());
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp), 'PBKDF2', false, ['deriveKey']);
+    var cle = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: brut.slice(0, 16), iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var clair = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: brut.slice(16, 28) }, cle, brut.slice(28));
+    var flux = new Blob([clair]).stream().pipeThrough(new DecompressionStream('gzip'));
+    fichiers = JSON.parse(await new Response(flux).text());
+    retenir(mdp);
+    document.getElementById('entree').style.display = 'none';
+    document.getElementById('lecture').style.display = 'flex';
+    afficher();
+  }
+
+  function afficher() {
+    if (!fichiers) return;
+    var chemin = decodeURIComponent(location.hash.slice(1)) || 'index.html';
+    if (!fichiers[chemin] || !/\.html$/.test(chemin)) chemin = 'index.html';
+    var site = new URL('../', location.href), ici = new URL(chemin, site);
+    function interne(adresse) { var u = new URL(adresse, ici); return u.href.indexOf(site.href) === 0 ? decodeURIComponent(u.pathname.slice(site.pathname.length)) : ''; }
+    var doc = new DOMParser().parseFromString(texte(chemin), 'text/html');
+    doc.querySelectorAll('link[rel=stylesheet]').forEach(function (l) { var s = doc.createElement('style'); s.textContent = texte(interne(l.getAttribute('href'))); l.replaceWith(s); });
+    doc.querySelectorAll('script[src]').forEach(function (l) { var s = doc.createElement('script'); s.textContent = texte(interne(l.getAttribute('src'))); l.replaceWith(s); });
+    doc.querySelectorAll('img').forEach(function (i) { var c = interne(i.getAttribute('src')); if (fichiers[c]) i.src = 'data:image/png;base64,' + fichiers[c]; });
+    cadre.onload = function () {
+      var d = cadre.contentDocument;
+      document.title = d.title;
+      d.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
+        ev.preventDefault();
+        var h = a.getAttribute('href');
+        if (h.charAt(0) === '#') { var el = d.getElementById(h.slice(1)); if (el) el.scrollIntoView(); return; }
+        var c = interne(h);
+        if (fichiers[c] && /\.html$/.test(c)) { location.hash = c; return; }
+        if (fichiers[c]) {
+          var b = document.createElement('a');
+          b.href = URL.createObjectURL(new Blob([octets(fichiers[c])], { type: types[c.split('.').pop()] || 'application/octet-stream' }));
+          b.download = c.split('/').pop(); b.click(); return;
+        }
+        window.open(new URL(h, ici).href, '_blank', 'noopener');
+      });
+    };
+    cadre.srcdoc = '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+  }
+
+  window.addEventListener('hashchange', afficher);
+  document.getElementById('fermer').addEventListener('click', function (e) { e.preventDefault(); retenir(null); location.href = location.pathname; });
+  document.getElementById('entree').addEventListener('submit', function (e) {
+    e.preventDefault(); etat.textContent = 'Ouverture...';
+    ouvrir(document.getElementById('mdp').value.trim()).catch(function () { etat.textContent = 'Mot de passe incorrect.'; });
+  });
+  if (retenu()) ouvrir(retenu()).catch(function () { retenir(null); });
+})();
+</script>
+</body>
+</html>
