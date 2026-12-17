@@ -313,14 +313,12 @@
     {
      "libelle": "TP : tester la restauration",
      "fichier": "seance-16/tp-restauration.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-01-05T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "Corrigé du TP : tester la restauration",
      "fichier": "seance-16/tp-restauration-corrige.html",
-     "ouverture": "2027-01-06T00:00",
-     "ouverture_prevue": "2027-01-06T00:00"
+     "ouverture": "2027-01-06T00:00"
     }
    ]
   },
@@ -331,48 +329,44 @@
     {
      "libelle": "Cours : Recenser le patrimoine informatique",
      "fichier": "seance-17/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-01-07T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "TP 17 : L'inventaire de TechSolutions",
      "fichier": "seance-17/tp.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-01-12T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "Corrigé du TP 17",
      "fichier": "seance-17/tp-corrige.html",
-     "ouverture": "2027-01-13T00:00",
-     "ouverture_prevue": "2027-01-13T00:00"
+     "ouverture": "2027-01-13T00:00"
     }
    ]
   },
   {
-   "titre": "Séance 18 : Deux tables reliées",
+   "titre": "Séance 18 : GLPI, le logiciel du service informatique",
    "s2": true,
    "documents": [
     {
-     "libelle": "Cours : Deux tables reliées",
+     "libelle": "Cours : GLPI, le logiciel du service informatique",
      "fichier": "seance-18/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-01-14T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
-     "libelle": "TP 18 : Le parc informatique dans ton site",
+     "libelle": "TP 18 : Installer GLPI et y entrer le parc",
      "fichier": "seance-18/tp.html",
      "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-01-19T00:00",
      "annexes": [
-      "seance-18/fichiers/techsolutions-parc.sql",
-      "seance-18/img/s18-parc.png"
+      "seance-18/img/s18-base.png",
+      "seance-18/img/s18-fiche.png",
+      "seance-18/img/s18-parc.png",
+      "seance-18/img/s18-prerequis.png"
      ]
     },
     {
      "libelle": "Corrigé du TP 18",
      "fichier": "seance-18/tp-corrige.html",
-     "ouverture": "2027-01-27T00:00",
-     "ouverture_prevue": "2027-01-27T00:00"
+     "ouverture": "2027-01-27T00:00"
     }
    ]
   },
@@ -383,20 +377,24 @@
     {
      "libelle": "Cours : Les habilitations et la charte informatique",
      "fichier": "seance-19/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-01-21T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
-     "libelle": "TP 19 : Les droits de l'espace salariés",
+     "libelle": "TP 19 : Les profils de GLPI",
      "fichier": "seance-19/tp.html",
      "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-02-02T00:00"
+     "annexes": [
+      "seance-19/img/s19-droits.png",
+      "seance-19/img/s19-interfaces.png"
+     ]
     },
     {
      "libelle": "Corrigé du TP 19",
      "fichier": "seance-19/tp-corrige.html",
      "ouverture": "2027-02-03T00:00",
-     "ouverture_prevue": "2027-02-03T00:00"
+     "annexes": [
+      "seance-19/fichiers/glpi-apres-tp19.sql.gz"
+     ]
     }
    ]
   },
@@ -407,20 +405,21 @@
     {
      "libelle": "Cours : Gérer les incidents : le ticket",
      "fichier": "seance-20/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-01-28T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "TP 20 : Une matinée au support",
      "fichier": "seance-20/tp.html",
      "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-02-09T00:00"
+     "annexes": [
+      "seance-20/img/s20-creer.png",
+      "seance-20/img/s20-ticket.png"
+     ]
     },
     {
      "libelle": "Corrigé du TP 20",
      "fichier": "seance-20/tp-corrige.html",
-     "ouverture": "2027-02-10T00:00",
-     "ouverture_prevue": "2027-02-10T00:00"
+     "ouverture": "2027-02-10T00:00"
     }
    ]
   },
@@ -431,53 +430,42 @@
     {
      "libelle": "Cours : Diagnostiquer une panne",
      "fichier": "seance-21/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-02-04T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
-     "libelle": "TP 21 : Le site en panne",
+     "libelle": "TP 21 : Le poste et le service en panne",
      "fichier": "seance-21/tp.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-03-02T00:00",
-     "annexes": [
-      "seance-21/fichiers/site-en-panne.zip"
-     ]
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "Corrigé du TP 21",
      "fichier": "seance-21/tp-corrige.html",
-     "ouverture": "2027-03-03T00:00",
-     "ouverture_prevue": "2027-03-03T00:00"
+     "ouverture": "2027-03-03T00:00"
     }
    ]
   },
   {
-   "titre": "Séance 22 : L'application d'assistance",
+   "titre": "Séance 22 : Tenir ses promesses et garder la mémoire",
    "s2": true,
    "documents": [
     {
-     "libelle": "Cours : L'application d'assistance",
+     "libelle": "Cours : Tenir ses promesses et garder la mémoire",
      "fichier": "seance-22/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-03-04T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
-     "libelle": "TP 22 : Les demandes d'assistance dans ton site",
+     "libelle": "TP 22 : Les délais, la base de connaissances et le bilan du support",
      "fichier": "seance-22/tp.html",
      "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-03-09T00:00",
      "annexes": [
-      "seance-22/fichiers/techsolutions-tickets.sql",
-      "seance-22/img/s22-nouveau.png",
-      "seance-22/img/s22-tickets-salarie.png",
-      "seance-22/img/s22-tickets-technicien.png"
+      "seance-22/img/s22-delais.png",
+      "seance-22/img/s22-sla.png"
      ]
     },
     {
      "libelle": "Corrigé du TP 22",
      "fichier": "seance-22/tp-corrige.html",
-     "ouverture": "2027-03-17T00:00",
-     "ouverture_prevue": "2027-03-17T00:00"
+     "ouverture": "2027-03-17T00:00"
     }
    ]
   },
@@ -488,23 +476,17 @@
     {
      "libelle": "Cours : Données personnelles et mentions légales",
      "fichier": "seance-23/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-03-11T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
-     "libelle": "TP 23 : Mettre ton site en règle",
+     "libelle": "TP 23 : Mettre TechSolutions en règle",
      "fichier": "seance-23/tp.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-03-23T00:00",
-     "annexes": [
-      "seance-23/img/s23-mentions.png"
-     ]
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "Corrigé du TP 23",
      "fichier": "seance-23/tp-corrige.html",
-     "ouverture": "2027-03-24T00:00",
-     "ouverture_prevue": "2027-03-24T00:00"
+     "ouverture": "2027-03-24T00:00"
     }
    ]
   },
@@ -515,47 +497,38 @@
     {
      "libelle": "Cours : Travailler en mode projet",
      "fichier": "seance-24/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-03-18T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "TP 24 : Planifier un projet chez un client",
      "fichier": "seance-24/tp.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-03-30T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "Corrigé du TP 24",
      "fichier": "seance-24/tp-corrige.html",
-     "ouverture": "2027-03-31T00:00",
-     "ouverture_prevue": "2027-03-31T00:00"
+     "ouverture": "2027-03-31T00:00"
     }
    ]
   },
   {
-   "titre": "Séance 25 : JavaScript dans la page",
+   "titre": "Séance 25 : Conduire un projet agile avec Jira",
    "s2": true,
    "documents": [
     {
-     "libelle": "Cours : JavaScript dans la page",
+     "libelle": "Cours : Conduire un projet agile avec Jira",
      "fichier": "seance-25/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-03-25T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
-     "libelle": "TP 25 : Un formulaire qui aide l'utilisateur",
+     "libelle": "TP 25 : Un sprint dans Jira",
      "fichier": "seance-25/tp.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-04-06T00:00",
-     "annexes": [
-      "seance-25/img/s25-verification.png"
-     ]
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "Corrigé du TP 25",
      "fichier": "seance-25/tp-corrige.html",
-     "ouverture": "2027-04-07T00:00",
-     "ouverture_prevue": "2027-04-07T00:00"
+     "ouverture": "2027-04-07T00:00"
     }
    ]
   },
@@ -566,20 +539,17 @@
     {
      "libelle": "Cours : Être visible en ligne",
      "fichier": "seance-26/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-04-01T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
-     "libelle": "TP 26 : Améliorer la visibilité de TechSolutions, et la tienne",
+     "libelle": "TP 26 : Le site du service d'assistance avec WordPress",
      "fichier": "seance-26/tp.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-04-27T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "Corrigé du TP 26",
      "fichier": "seance-26/tp-corrige.html",
-     "ouverture": "2027-04-28T00:00",
-     "ouverture_prevue": "2027-04-28T00:00"
+     "ouverture": "2027-04-28T00:00"
     }
    ]
   },
@@ -590,32 +560,28 @@
     {
      "libelle": "Cours : Tester, déployer, accompagner",
      "fichier": "seance-27/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-04-29T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
-     "libelle": "TP 27 : La livraison de TechSolutions",
+     "libelle": "TP 27 : La livraison du service d'assistance",
      "fichier": "seance-27/tp.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-05-04T00:00"
+     "ouverture": "2027-01-04T00:00"
     },
     {
      "libelle": "Corrigé du TP 27",
      "fichier": "seance-27/tp-corrige.html",
-     "ouverture": "2027-05-12T00:00",
-     "ouverture_prevue": "2027-05-12T00:00"
+     "ouverture": "2027-05-12T00:00"
     }
    ]
   },
   {
-   "titre": "Séance 28 : La veille informatique et le bilan de l'année",
+   "titre": "Séance 28 : Le bilan de l'année et ton projet professionnel",
    "s2": true,
    "documents": [
     {
-     "libelle": "Cours : La veille informatique et le bilan de l'année",
+     "libelle": "Cours : Le bilan de l'année et ton projet professionnel",
      "fichier": "seance-28/cours.html",
-     "ouverture": "2027-01-04T00:00",
-     "ouverture_prevue": "2027-05-13T00:00"
+     "ouverture": "2027-01-04T00:00"
     }
    ]
   },

@@ -32,7 +32,7 @@ iframe { flex: 1; width: 100%; border: 0; }
 </div>
 <script>
 (function () {
-  var fichiers = null, cadre = document.getElementById('page'), etat = document.getElementById('etat'), types = { png: 'image/png', zip: 'application/zip', sql: 'application/sql' };
+  var fichiers = null, cadre = document.getElementById('page'), etat = document.getElementById('etat'), types = { png: 'image/png', zip: 'application/zip', sql: 'application/sql', gz: 'application/gzip' };
   function octets(b64) { var s = atob(b64), t = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) t[i] = s.charCodeAt(i); return t; }
   function texte(chemin) { return new TextDecoder().decode(octets(fichiers[chemin])); }
   function retenir(v) { try { if (v === null) sessionStorage.removeItem('apercu'); else sessionStorage.setItem('apercu', v); } catch (e) {} }
